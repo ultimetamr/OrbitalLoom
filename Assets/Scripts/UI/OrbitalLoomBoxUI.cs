@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using OrbitalLoom.Core;
 using OrbitalLoom.Rendering;
 
 namespace OrbitalLoom.UI
@@ -66,10 +67,30 @@ namespace OrbitalLoom.UI
         // Explicit line breaks keep long clue/hint messages within the dock.
         private static string BoxWrap(string value,int columns)
         {
+            value=OrbitalLoomLocalization.T(value);
+            if(OrbitalLoomLocalization.English)columns=UnityEngine.Mathf.RoundToInt(columns*1.8f);
             if(string.IsNullOrEmpty(value)||value.Length<=columns)return value;
+            if(OrbitalLoomLocalization.English)return WrapEnglish(value,columns);
             var text=new System.Text.StringBuilder();int count=0;
             foreach(char c in value){if(c=='\n'){count=0;text.Append(c);continue;}if(count>=columns){text.Append('\n');count=0;}text.Append(c);count++;}
             return text.ToString();
+        }
+        private static string WrapEnglish(string value,int columns)
+        {
+            var result=new System.Text.StringBuilder();
+            var hardLines=value.Split('\n');
+            for(int i=0;i<hardLines.Length;i++)
+            {
+                if(i>0)result.Append('\n');
+                string current="";
+                foreach(string word in hardLines[i].Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries))
+                {
+                    if(current.Length>0&&current.Length+1+word.Length>columns){result.Append(current).Append('\n');current=word;}
+                    else current=current.Length==0?word:current+" "+word;
+                }
+                if(current.Length>0)result.Append(current);
+            }
+            return result.ToString();
         }
         private bool BoxOverlay()
         {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
+using OrbitalLoom.Core;
 using UnityEngine;
 
 namespace OrbitalLoom.Gameplay
@@ -240,7 +241,11 @@ namespace OrbitalLoom.Gameplay
             r.Diagnosis=BoxDiagnosis.From(level,r);
             return r;
         }
-        public static string RuneText(string code)=>string.IsNullOrEmpty(code)?"空白":string.Join("→",code.ToCharArray());
+        public static string RuneText(string code)
+        {
+            if(string.IsNullOrEmpty(code))return OrbitalLoomLocalization.English?"Blank":"空白";
+            return string.Join("→",code.ToCharArray().Select(r=>OrbitalLoomLocalization.English?r=='月'?"Moon":r=='星'?"Star":"Sun":r.ToString()));
+        }
         /// <summary>Bounded exhaustive certificate; returns all accepted layouts, not player difficulty.</summary>
         public static List<int[]> Solutions(EnergyBoxLevel level)
         {

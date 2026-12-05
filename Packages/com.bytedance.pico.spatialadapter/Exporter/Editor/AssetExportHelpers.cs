@@ -218,7 +218,19 @@ namespace ByteDance.PICO.SpatialAdapter.Exporter.Editor
 
         private static AssetType GetAssetTypeFromContents(string assetPath)
         {
-            var mainAsset = AssetDatabase.LoadMainAssetAtPath(assetPath);
+            // Resource enumeration can return absolute paths on Windows. Unity's
+            // AssetDatabase requires a project-relative path with forward slashes.
+            string projectDirectory = Path.GetFullPath(k_ProjectDirectory);
+            string fullPath = Path.IsPathRooted(assetPath)
+                ? Path.GetFullPath(assetPath)
+                : Path.GetFullPath(Path.Combine(projectDirectory, assetPath));
+            string relativePath = Path.GetRelativePath(projectDirectory, fullPath).Replace('\\', '/');
+            if (relativePath == ".." || relativePath.StartsWith("../", StringComparison.Ordinal))
+            {
+                return AssetType.None;
+            }
+
+            var mainAsset = AssetDatabase.LoadMainAssetAtPath(relativePath);
 
             if (mainAsset is TMPro.TMP_Asset)
             {

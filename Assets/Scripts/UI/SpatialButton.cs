@@ -2,6 +2,7 @@ using System;
 using ByteDance.PICO.SpatialAdapter;
 using ByteDance.PICO.SpatialAdapter.Component;
 using OrbitalLoom.Interaction;
+using OrbitalLoom.Core;
 using OrbitalLoom.Rendering;
 using UnityEngine;
 
@@ -66,7 +67,7 @@ namespace OrbitalLoom.UI
             label.transform.localPosition = new Vector3(0, hasIcon ? -size.y * .29f : 0, -.014f);
             label.BackgroundSize = new Vector2(size.x-.014f, hasIcon ? .038f : size.y-.014f);
             label.BackgroundCornerRadius=12;
-            label.Text = text; label.TextSize = hasIcon ? 31 : primary ? 51 : 44;
+            label.Text = OrbitalLoomLocalization.T(text); label.TextSize = Mathf.RoundToInt((hasIcon ? 31 : primary ? 51 : 44)*(OrbitalLoomLocalization.English ? .84f : 1f));
             label.Justification = TextJustification.Center;
             ink = SpatialUITheme.Foreground(enabled);
             label.TextColor = ink;

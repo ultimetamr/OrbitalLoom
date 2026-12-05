@@ -43,23 +43,43 @@ namespace OrbitalLoom.Interaction
         {
             if (game == null || game.Paused) return;
             var state = context.ReadValue<SpatialInputState>();
-            if (state.interactionId < 0 || state.interactionId > 1 || state.phase == Phase.None) return;
+            if (state.interactionId < 0 || state.interactionId > 1) return;
+
+            bool ownsDirectPointer = direct != null && direct.Grabbing && direct.Pointer == state.interactionId;
+            if (ownsDirectPointer)
+            {
+                if (state.phase == Phase.None)
+                {
+                    direct.EndLastKnown(state.interactionId);
+                    Release(state.interactionId, false, Vector3.zero); pressedTaps.Remove(state.interactionId);
+                }
+                else if (state.phase == Phase.Canceled) direct.Cancel();
+                else if (state.phase == Phase.Ended)
+                {
+                    if (Finite(state.currentPosition)) direct.End(state.interactionId, false, state.currentPosition, state.deviceRotation);
+                    else direct.EndLastKnown(state.interactionId);
+                }
+                else if (state.phase == Phase.Moved)
+                {
+                    if (Finite(state.currentPosition)) direct.Move(state.interactionId, state.currentPosition, state.deviceRotation);
+                    else direct.Cancel();
+                }
+                return;
+            }
+
+            if (state.phase == Phase.None)
+            {
+                Release(state.interactionId, true, Vector3.zero); pressedTaps.Remove(state.interactionId); return;
+            }
             if (!Finite(state.currentPosition))
             {
-                if (direct != null && direct.Grabbing && direct.Pointer == state.interactionId) direct.Cancel();
                 Release(state.interactionId, true, Vector3.zero); pressedTaps.Remove(state.interactionId); return;
             }
             var target = state.targetObject == null ? null : state.targetObject.GetComponentInParent<LoomTarget>();
             if (hovered != target) { hovered?.Hover(false); hovered = target; hovered?.Hover(true); }
-            if (state.type != InteractionType.Touch && direct != null)
+            bool directManipulation = state.type != InteractionType.Touch || target != null && target.kind == TargetKind.BoxPiece;
+            if (directManipulation && direct != null)
             {
-                if (direct.Grabbing && direct.Pointer == state.interactionId)
-                {
-                    if (state.phase == Phase.Ended || state.phase == Phase.Canceled)
-                        direct.End(state.interactionId, state.phase == Phase.Canceled, state.currentPosition, state.deviceRotation);
-                    else if (state.phase == Phase.Moved) direct.Move(state.interactionId, state.currentPosition, state.deviceRotation);
-                    return;
-                }
                 if (state.phase == Phase.Began && direct.Handles(target) && direct.Begin(state.interactionId, target, state.currentPosition, state.deviceRotation)) return;
             }
             Dispatch(state.interactionId, state.phase, target, state.currentPosition);

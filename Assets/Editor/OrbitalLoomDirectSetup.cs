@@ -74,9 +74,7 @@ namespace OrbitalLoom.Editor
             PlayerSettings.bundleVersion = "1.0.0"; PlayerSettings.Android.bundleVersionCode = 28;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
             PlayerSettings.SplashScreen.show = false;
-            // Explicit Android legacy, round and adaptive slots avoid Unity defaults.
-            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Brand/OrbitalLoomIcon.png");
-            foreach (IconKind kind in new[] { IconKind.Any }) PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Android, new[] { icon }, kind);
+            OrbitalLoomDirectBuild.ConfigureAndroidApplicationIcon();
             EditorUtility.SetDirty(input); EditorUtility.SetDirty(direct); EditorUtility.SetDirty(view);
             EditorSceneManager.MarkSceneDirty(view.gameObject.scene);
             AssetDatabase.SaveAssets(); EditorSceneManager.SaveScene(view.gameObject.scene);

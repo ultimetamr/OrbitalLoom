@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 686286754, guid: a2005d26a7dfb4db3952cf9ed3794675, type: 3}
+  m_Name: SpatialAdapterResourceData
+  m_EditorClassIdentifier: ByteDance.PICO.SpatialAdapter.Runtime.dll::ByteDance.PICO.SpatialAdapter.SpatialAdapterResourceData
+  PrefabLookUps: []
+  TextureLookUps: []
+  MaterialLookUps:
+  - resource: {fileID: 2100000, guid: 023af02e86dde0641a21b4e216389b6f, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\EnergyBox\FFD27AFF.mat.glb
+  - resource: {fileID: 2100000, guid: 48c0ecbbfe1ad82419f473f51e9e872e, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Direct\Carved blue stone.mat.glb
+  - resource: {fileID: 2100000, guid: ba78068aeb173c740a6fdcae9d56dca4, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Relics\Bronze inscription.mat.glb
+  - resource: {fileID: 2100000, guid: aa0257fd357f71b4faba22a211d28a71, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Warm resonance.mat.glb
+  - resource: {fileID: 2100000, guid: 8d16bcc8390f00547a846a2547ab002c, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\UI\Crystal edges.mat.glb
+  - resource: {fileID: 2100000, guid: 463a177d34626f647842abf269ba061a, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\081-Energy pulse.mat.glb
+  - resource: {fileID: 2100000, guid: 676f072b030960247889c6223eec0e67, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\080-Tube.mat.glb
+  - resource: {fileID: 2100000, guid: b7ac2b941f7878e488c6cf7a4729f087, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\262-Slider rail.mat.glb
+  - resource: {fileID: 2100000, guid: 7cf9a14d27ff1e042aadd52dff419765, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Direct\Crystal cyan.mat.glb
+  - resource: {fileID: 2100000, guid: 27aa134c173f0f64fbaaec689d9c17fc, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\EnergyBox\E0E8FFFF.mat.glb
+  - resource: {fileID: 2100000, guid: ccfa6f433ba9a1f4a813a1323fbbcae8, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Instrument opaque.mat.glb
+  - resource: {fileID: 2100000, guid: e021f66f3f244554a8047f9e903b5ed1, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Relics\Crystal evidence.mat.glb
+  - resource: {fileID: 2100000, guid: 7c04b741d9572af4d9a3a6364e802bca, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\256-Slider rail.mat.glb
+  - resource: {fileID: 2100000, guid: 1319f6f7c6220b344b2c6baca0cc4681, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\257-Slider thumb.mat.glb
+  - resource: {fileID: 2100000, guid: 7e4faddaafff4ee4b8f458ef4b2fc660, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\265-Slider thumb.mat.glb
+  - resource: {fileID: 2100000, guid: ffa33f9b801544c4d95b497259f1efc9, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\254-Slider rail.mat.glb
+  - resource: {fileID: 2100000, guid: d31cfbd73964adb418f00e6cc62f295a, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\255-Slider thumb.mat.glb
+  - resource: {fileID: 2100000, guid: ffe02b6f0f3d7ce4eb33e54a35a86fdb, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\259-Slider thumb.mat.glb
+  - resource: {fileID: 2100000, guid: e65813487437ead4c97cde49ae372610, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Ancient limestone.mat.glb
+  - resource: {fileID: 2100000, guid: a59ea7b6e2eec844fb7414d87a72e8e3, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\261-Slider thumb.mat.glb
+  - resource: {fileID: 2100000, guid: 399b10de632f4c044a27de0ad3891efc, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Direct\Moonstone ceramic.mat.glb
+  - resource: {fileID: 2100000, guid: df771432acdd05d45817504b71d62f0e, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Timeworn bronze.mat.glb
+  - resource: {fileID: 2100000, guid: 5431e542a6144c4409d7f5e509a04148, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Constellation gold.mat.glb
+  - resource: {fileID: 2100000, guid: c22c6e890a4d6884082351a8b5528323, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\264-Slider rail.mat.glb
+  - resource: {fileID: 2100000, guid: a4e2c7322500a5149b78e81590da0591, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Photon amber.mat.glb
+  - resource: {fileID: 2100000, guid: 8979a565e8315eb468e01927180024cb, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\258-Slider rail.mat.glb
+  - resource: {fileID: 2100000, guid: b3f9782de0cfb134e87d0b8f6f9eb28a, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\UI\Midnight opaque.mat.glb
+  - resource: {fileID: 2100000, guid: 18a0feb0ce1b6be4e9677798f4497f18, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\263-Slider thumb.mat.glb
+  - resource: {fileID: 2100000, guid: 8cdae586a25100546b48868023b6dcf9, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Direct\Engraved gold.mat.glb
+  - resource: {fileID: 2100000, guid: 7866d2b3cbf56f341b9b26ff9aa56c66, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Luminous aquamarine.mat.glb
+  - resource: {fileID: 2100000, guid: d46790a6838926540ab47216f559c40b, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Relics\Mirror evidence.mat.glb
+  - resource: {fileID: 2100000, guid: 9dd1ca0b75e687947b0d57f8b4dc55e3, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Weathered blue stone.mat.glb
+  - resource: {fileID: 2100000, guid: a746172d995378b409980d1103b730f8, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Direct\Prism violet.mat.glb
+  - resource: {fileID: 2100000, guid: 8b7d24bcf0c257b4c8e74e58b60c6532, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Materials\260-Slider rail.mat.glb
+  - resource: {fileID: 2100000, guid: 534589d657d724b43b8cdb380ef0da04, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Amethyst facet.mat.glb
+  - resource: {fileID: 2100000, guid: a80f59e349da15545a43b03c36dfdff8, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\Relics\Relic stone.mat.glb
+  - resource: {fileID: 2100000, guid: 8613c526aa4f0084a9b21798def1af8f, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\StarInstrument\Engraved inlay.mat.glb
+  - resource: {fileID: 2100000, guid: a9d3767914cc39349a3abfef066bede8, type: 2}
+    path: SpatialAdapterExport\Assets\OrbitalLoomGenerated\UI\Lucide glyphs.mat.glb
+  ShaderGraphLookUps: []
+  DefaultSpatialCameraConfiguration: {fileID: 11400000, guid: 5a29d5d45f0ad474ab13b3df41685aa1, type: 2}

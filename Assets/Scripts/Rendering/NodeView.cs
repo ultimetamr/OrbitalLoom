@@ -31,7 +31,7 @@ namespace OrbitalLoom.Rendering
             Id = id; transform.localPosition = position; baseScale = Vector3.one;
             transform.localScale = baseScale; current = color = accent; mechanic = mechanicType;
             target.kind = kind; target.id = id;
-            label.Text = text; label.TextSize = 36;
+            label.Text = OrbitalLoomLocalization.T(text); label.TextSize = OrbitalLoomLocalization.English?30:36;
             tutorialFocus = selected = hinted = active = failed = false; arrival = float.PositiveInfinity;
             LoomPalette.SetColor(core, color); var glass = color; glass.a = .16f; LoomPalette.SetColor(shell, glass);
             glyph.localRotation = mechanic == "splitter" ? Quaternion.Euler(0, 0, 45) : Quaternion.identity;

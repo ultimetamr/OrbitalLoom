@@ -48,7 +48,7 @@ namespace OrbitalLoom.Interaction
                 string focus = session.Tutorial.Target;
                 if (focus != null && session.Sockets[i].id != focus) continue;
                 float distance = (session.Sockets[i].Position - localPoint).sqrMagnitude;
-                if (distance < nearest) { nearest = distance; result = i; }
+                if (distance <= nearest && (result < 0 || distance < nearest)) { nearest = distance; result = i; }
             }
             return result;
         }

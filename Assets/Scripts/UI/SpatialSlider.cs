@@ -1,6 +1,7 @@
 using System;
 using ByteDance.PICO.SpatialAdapter.Component;
 using OrbitalLoom.Interaction;
+using OrbitalLoom.Core;
 using UnityEngine;
 
 namespace OrbitalLoom.UI
@@ -16,7 +17,7 @@ namespace OrbitalLoom.UI
         private void Awake() { target.Dragged += UpdateValue; }
         public void Bind(string name, Vector3 position, float value, Action<float> onChange)
         {
-            title = name; transform.localPosition = position; width = .42f; label.TextSize = 44;
+            title = name; transform.localPosition = position; width = .42f; label.TextSize = Mathf.RoundToInt(44*(OrbitalLoomLocalization.English?.84f:1f));
             label.Justification = ByteDance.PICO.SpatialAdapter.Component.TextJustification.Center;
             label.TextColor = SpatialUITheme.Ink;
             rail.localScale = new Vector3(width, .006f, .006f);
@@ -28,6 +29,6 @@ namespace OrbitalLoom.UI
             Display(value); changed?.Invoke(value);
         }
         private void Display(float value)
-        { knob.localPosition = new Vector3((value - .5f) * width, 0, -.01f); label.Text = title + "  " + Mathf.RoundToInt(value * 100) + "%"; }
+        { knob.localPosition = new Vector3((value - .5f) * width, 0, -.01f); label.Text = OrbitalLoomLocalization.T(title) + "  " + Mathf.RoundToInt(value * 100) + "%"; }
     }
 }

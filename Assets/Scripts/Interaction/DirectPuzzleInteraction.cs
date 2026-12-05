@@ -20,7 +20,7 @@ namespace OrbitalLoom.Interaction
         private LoomTarget captured;
         private EnergyBoxSession session;
         private int pointer, socket, original, preview, dropSocket = -1;
-        private Vector3 startPoint, initialPosition, positionOffset, rotationAxis, lastRadial;
+        private Vector3 startPoint, initialPosition, positionOffset, rotationAxis, lastRadial, lastPoint;
         private Quaternion initialRotation, lastDeviceRotation;
         private float pointerDegrees, deviceDegrees, initialYaw, lastFeedback;
 
@@ -48,7 +48,7 @@ namespace OrbitalLoom.Interaction
                 if (session.Running || session.Solved) return false;
                 session.SelectSpatial(target.controlIndex);
             }
-            captured = target; pointer = id; startPoint = point; initialPosition = target.transform.position;
+            captured = target; pointer = id; startPoint = lastPoint = point; initialPosition = target.transform.position;
             initialRotation = target.transform.rotation; lastDeviceRotation = rotation;
             positionOffset = Quaternion.Inverse(rotation) * (initialPosition - point);
             initialYaw = target.kind == TargetKind.RelicGrip ? session.Observation.Angle : view.Yaw;
@@ -69,12 +69,13 @@ namespace OrbitalLoom.Interaction
         {
             if (!Grabbing || id != pointer) return;
             if (!DirectPuzzleActions.Finite(point) || !ValidRotation(rotation)) { Cancel(); return; }
+            lastPoint = point;
             if (captured.kind == TargetKind.BoxPiece)
             {
                 var position = point + rotation * positionOffset;
                 captured.transform.SetPositionAndRotation(position, rotation * Quaternion.Inverse(lastDeviceRotation) * captured.transform.rotation);
                 lastDeviceRotation = rotation;
-                dropSocket = DirectPuzzleActions.NearestSocket(session, view.assembly.InverseTransformPoint(position), snapRadius);
+                dropSocket = FindDropSocket(view.assembly.InverseTransformPoint(position));
                 snapMarker.gameObject.SetActive(dropSocket >= 0);
                 if (dropSocket >= 0)
                 {
@@ -141,6 +142,12 @@ namespace OrbitalLoom.Interaction
             Refresh();
         }
 
+        public void EndLastKnown(int id)
+        {
+            if (!Grabbing || id != pointer) return;
+            End(id, false, lastPoint, lastDeviceRotation);
+        }
+
         public void Cancel()
         {
             if (!Grabbing) return;
@@ -191,6 +198,13 @@ namespace OrbitalLoom.Interaction
             }
         }
         private void OnDisable() { Cancel(); }
+        private int FindDropSocket(Vector3 localPoint)
+        {
+            int nearest = DirectPuzzleActions.NearestSocket(session, localPoint, snapRadius);
+            if (nearest >= 0 || dropSocket < 0) return nearest;
+            int retained = DirectPuzzleActions.NearestSocket(session, localPoint, snapRadius + .02f);
+            return retained == dropSocket ? dropSocket : -1;
+        }
         private static bool ValidRotation(Quaternion value) => Data.Point3.IsFinite(value.x) && Data.Point3.IsFinite(value.y) && Data.Point3.IsFinite(value.z) && Data.Point3.IsFinite(value.w);
         private static void Feedback(string sound, Vector3 position) => OrbitalLoom.Audio.LoomAudio.Instance?.Play(sound, position);
     }

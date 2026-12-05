@@ -29,11 +29,11 @@ namespace OrbitalLoom.Rendering
         public float Yaw => yaw;
         private void Start()
         {
-            game=GameManager.Instance;game.Changed+=Refresh;game.SessionChanged+=Refresh;
+            game=GameManager.Instance;game.Changed+=Refresh;game.SessionChanged+=Refresh;game.LanguageChanged+=Refresh;
             Refresh();
         }
         private void OnDestroy()
-        {if(game!=null){game.Changed-=Refresh;game.SessionChanged-=Refresh;}}
+        {if(game!=null){game.Changed-=Refresh;game.SessionChanged-=Refresh;game.LanguageChanged-=Refresh;}}
         public void Select(int index)
         {game.BoxSession?.Select(index);OrbitalLoom.Audio.LoomAudio.Instance?.Play("select",Vector3.zero);}
         public void RotateView(int direction)
@@ -80,7 +80,7 @@ namespace OrbitalLoom.Rendering
                 foreach(var collider in nodes[i].GetComponentsInChildren<Collider>(true))
                     collider.enabled=(slot>=0||clue)&&(collider.gameObject==nodes[i].gameObject||collider.gameObject==nodes[i].core.gameObject);
                 nodes[i].gameObject.layer=nodes[i].core.gameObject.layer=slot>=0||clue?0:2;
-                nodes[i].label.TextColor=LoomPalette.Hex("F1F5F1");nodes[i].label.TextSize=n.code.Length>0?38:40;nodes[i].label.BackgroundSize=new Vector2(n.rune.Length>0?.20f:.43f,n.code.Length>0?.12f:.065f);
+                nodes[i].label.TextColor=LoomPalette.Hex("F1F5F1");nodes[i].label.TextSize=Mathf.RoundToInt((n.code.Length>0?38:40)*(OrbitalLoomLocalization.English?.82f:1f));nodes[i].label.BackgroundSize=new Vector2(n.rune.Length>0?.20f:.43f,n.code.Length>0?.12f:.065f);
                 nodes[i].label.transform.localPosition=CaptionOffset(n);
                 if(n.id=="h"&&session.Level.spatial!=null)nodes[i].label.transform.localPosition=new Vector3(-.035f,-.11f,-.055f);
                 if(n.id=="i"&&session.Level.spatial!=null)nodes[i].label.transform.localPosition=new Vector3(.06f,.10f,-.055f);
@@ -150,7 +150,7 @@ namespace OrbitalLoom.Rendering
                     float arrival=bound.Result.traces.Where(t=>t.to==n.id).Select(t=>t.end).DefaultIfEmpty(float.PositiveInfinity).Min();
                     float departure=bound.Result.traces.Where(t=>t.from==n.id).Select(t=>t.start).DefaultIfEmpty(float.NegativeInfinity).Min();
                     string caption=n.title+" · "+(bound.Elapsed>=arrival&&bound.Elapsed<departure?"等待 "+(departure-bound.Elapsed).ToString("0.0")+"拍":choice.name);
-                    if(!waitCaptions.TryGetValue(n.id,out var previous)||previous!=caption){nodes[i].label.Text=caption;waitCaptions[n.id]=caption;}
+                    if(!waitCaptions.TryGetValue(n.id,out var previous)||previous!=caption){nodes[i].label.Text=OrbitalLoomLocalization.T(caption);waitCaptions[n.id]=caption;}
                 }
             for(int i=0;i<pulses.Length;i++)
             {
@@ -186,8 +186,8 @@ namespace OrbitalLoom.Rendering
                 bool cause=error&&result.FirstFailure==n.id&&faultVisible;
                 nodes[i].SetFailure(cause);
                 nodes[i].SetAccent(cause?LoomPalette.Error:reached?LoomPalette.Gold:ColorFor(n));
-                if(n.kind=="goal"&&reached)nodes[i].label.Text=n.title+" · "+result.received.GetValueOrDefault(n.id)+"/"+n.units+(error?" ×":" ✓")+(n.code.Length>0?"\n实收 "+EnergyBoxSolver.RuneText(result.signatures.GetValueOrDefault(n.id)):"");
-                else if(error)nodes[i].label.Text=n.title+(cause?" · 首错":" · 未抵达");
+                if(n.kind=="goal"&&reached)nodes[i].label.Text=OrbitalLoomLocalization.T(n.title+" · "+result.received.GetValueOrDefault(n.id)+"/"+n.units+(error?" ×":" ✓")+(n.code.Length>0?"\n实收 "+EnergyBoxSolver.RuneText(result.signatures.GetValueOrDefault(n.id)):""));
+                else if(error)nodes[i].label.Text=OrbitalLoomLocalization.T(n.title+(cause?" · 首错":" · 未抵达"));
                 if(n.kind=="goal"&&energyCells!=null)
                     for(int cell=0;cell<n.units;cell++)
                         LoomPalette.SetColor(energyCells[i*4+cell],reached?error?LoomPalette.Error:LoomPalette.Gold:LoomPalette.Hex("4C687A"));

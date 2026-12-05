@@ -12,6 +12,7 @@ namespace OrbitalLoom.Core
         public float rhythmVolume = .65f;
         public int quality = 1;
         public float contentScale = 1, snapRadius = .045f;
+        public string language = "zh-CN";
         public bool particles = true, comfortMode = true, introSeen;
         public int skin;
         public string[] seenTutorials = Array.Empty<string>();
@@ -25,6 +26,7 @@ namespace OrbitalLoom.Core
             contentScale = Safe(contentScale, 1, .75f, 1.1f);
             snapRadius = Safe(snapRadius, .045f, .025f, .08f);
             quality = Mathf.Clamp(quality, 0, 2); skin = Mathf.Clamp(skin, 0, 3);
+            if (language != "en" && language != "zh-CN") language = "zh-CN";
             if (seenTutorials == null) seenTutorials = Array.Empty<string>();
         }
         private static float Safe(float value, float fallback, float min, float max) =>

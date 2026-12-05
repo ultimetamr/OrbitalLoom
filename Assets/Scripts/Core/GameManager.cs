@@ -26,7 +26,7 @@ namespace OrbitalLoom.Core
         public string LastError { get; private set; }
         public int AvailableSkins => 1+Math.Min(3,BoxProgress.cleared.Count/6);
         public float EnergyElapsed=>BoxSession?.Elapsed??0;
-        public event Action Changed,SessionChanged,SettingsChanged;
+        public event Action Changed,SessionChanged,SettingsChanged,LanguageChanged;
         public event Action<string> Notification;
         private GameState returnState;
         private bool resultSaved;
@@ -108,6 +108,12 @@ namespace OrbitalLoom.Core
         public void Undo(){BoxSession?.Undo();}
         public void Hint(){BoxSession?.Hint();}
         public void Notify(string text){Notification?.Invoke(text);}
+        public void ToggleLanguage()
+        {
+            Settings.language = Settings.language == "en" ? "zh-CN" : "en";
+            LanguageChanged?.Invoke();
+            TrySave(()=>LocalStore.Save("settings-v1.json",Settings));
+        }
         public void Activity(){idle=0;prompted=false;}
         public void ApplySettings(bool persist=true)
         {

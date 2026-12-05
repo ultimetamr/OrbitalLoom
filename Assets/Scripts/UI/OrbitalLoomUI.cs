@@ -17,8 +17,9 @@ namespace OrbitalLoom.UI
         private string overlay;private float toastUntil;private int settingsPage,lessonPage;
         private SpatialAdapterNativeText beatLabel;private int shownBeat=-1;
         private static readonly string[] ChapterNames={"初光 · 能量与印记","密语 · 条件与联动","棱镜 · 分配与倒序","回响 · 退印与节拍"};
-        private void Start(){game=GameManager.Instance;game.Changed+=OnStateChanged;game.SessionChanged+=OnSessionChanged;game.Notification+=ShowToast;Build();}
-        private void OnDestroy(){if(game==null)return;game.Changed-=OnStateChanged;game.SessionChanged-=OnSessionChanged;game.Notification-=ShowToast;}
+        private void Start(){game=GameManager.Instance;game.Changed+=OnStateChanged;game.SessionChanged+=OnSessionChanged;game.Notification+=ShowToast;game.LanguageChanged+=OnLanguageChanged;Build();}
+        private void OnDestroy(){if(game==null)return;game.Changed-=OnStateChanged;game.SessionChanged-=OnSessionChanged;game.Notification-=ShowToast;game.LanguageChanged-=OnLanguageChanged;}
+        private void OnLanguageChanged(){Build();}
         private void OnStateChanged(){overlay=game.State==GameState.LevelPlaying&&game.RelicIntroRequested&&game.BoxSession?.Observation?.Found!=true?"box-relic":null;Build();}
         private void OnSessionChanged(){if(game.State==GameState.LevelPlaying)Build();}
         private void Update()
@@ -27,9 +28,10 @@ namespace OrbitalLoom.UI
             if(beatLabel==null||game.BoxSession==null)return;
             int beat=Mathf.FloorToInt(game.BoxSession.Elapsed);
             if(beat==shownBeat)return;shownBeat=beat;
-            beatLabel.Text="第 "+beat+" 拍   ·   84 BPM   ·   "+(beat%4==0?"● ○ ○ ○":beat%4==1?"○ ● ○ ○":beat%4==2?"○ ○ ● ○":"○ ○ ○ ●");
+            beatLabel.Text=OrbitalLoomLocalization.English?"Beat "+beat+"   ·   84 BPM   ·   "+(beat%4==0?"● ○ ○ ○":beat%4==1?"○ ● ○ ○":beat%4==2?"○ ○ ● ○":"○ ○ ○ ●"):
+                "第 "+beat+" 拍   ·   84 BPM   ·   "+(beat%4==0?"● ○ ○ ○":beat%4==1?"○ ● ○ ○":beat%4==2?"○ ○ ● ○":"○ ○ ○ ●");
         }
-        public void ShowToast(string message){toast.Text=BoxWrap(message,36);toast.TextColor=SpatialUITheme.Ink;toast.BackgroundColor=SpatialUITheme.Panel;toast.BackgroundCornerRadius=16;toastUntil=Time.unscaledTime+4;toast.gameObject.SetActive(true);}
+        public void ShowToast(string message){toast.Text=BoxWrap(OrbitalLoomLocalization.T(message),36);toast.TextColor=SpatialUITheme.Ink;toast.BackgroundColor=SpatialUITheme.Panel;toast.BackgroundCornerRadius=16;toastUntil=Time.unscaledTime+4;toast.gameObject.SetActive(true);}
         private void Build()
         {
             if(game==null)return;beatLabel=null;shownBeat=-1;game.UiOverlayOpen=overlay!=null;toast.gameObject.SetActive(false);input.CancelUiCaptures();
@@ -59,7 +61,7 @@ namespace OrbitalLoom.UI
         }
         private void Settings()
         {
-            Back(game.CloseSettings);Text("观测设置",0,.47f,1.0f,.08f,29);
+            Back(game.CloseSettings);Text("观测设置",0,.47f,1.0f,.08f,29);LanguageToggle();
             if(settingsPage==0)
             {
                 Text("声音与舒适度",0,.34f,1.0f,.05f,16,SpatialUITheme.Secondary);
@@ -112,7 +114,9 @@ namespace OrbitalLoom.UI
             label.transform.localPosition = UiPosition(x, y);
             // Native text uses SDK font units, independent of its meter-sized box.
             // Calibrated against rendered output so body copy remains readable.
-            label.Text = text; label.TextSize = Mathf.RoundToInt(size * 2.5f); label.BackgroundSize = new Vector2(width * 1.25f, height * 1.12f);
+            string shown=OrbitalLoomLocalization.T(text);
+            if(OrbitalLoomLocalization.English&&!string.IsNullOrEmpty(shown))shown=WrapEnglish(shown,Mathf.Max(10,Mathf.RoundToInt(width*780f/size)));
+            label.Text = shown; label.TextSize = Mathf.RoundToInt(size * 2.5f*(OrbitalLoomLocalization.English ? .84f : 1f)); label.BackgroundSize = new Vector2(width * 1.25f, height * 1.12f);
             label.TextColor = color ?? SpatialUITheme.Ink; label.BackgroundColor = Color.clear; label.BackgroundCornerRadius=0;
             label.Justification = TextJustification.Center;
             label.gameObject.SetActive(true); return label;
@@ -151,5 +155,7 @@ namespace OrbitalLoom.UI
             Button(text, x, y, .39f, action);
             buttons[buttonIndex - 1].SetToggle(value);
         }
+        private void LanguageToggle()
+        {Button(OrbitalLoomLocalization.English?"ZH":"EN",.52f,.60f,.14f,game.ToggleLanguage,height:.064f);}
     }
 }
